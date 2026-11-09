@@ -1,0 +1,18 @@
+{
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build/report",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "make report",
+      "tools": ["make-report"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "make-report",
+      "command": "make",
+      "args": ["-C", "%WORKSPACE_FOLDER%", "report"]
+    }
+  ],
+  "latex-workshop.view.pdf.viewer": "tab"
+}

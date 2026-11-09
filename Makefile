@@ -6,6 +6,7 @@ MPIEXEC ?= mpirun
 MPIEXEC_FLAGS ?=
 ARGS ?=
 MODE ?= release
+TECTONIC ?= $(CURDIR)/.tools/tectonic
 
 ifeq ($(MODE),release)
 MODE_CFLAGS := -O2 -g
@@ -25,7 +26,7 @@ MERGE_SOURCES := src/main.c src/merge.c src/datasets.c
 MERGE_HEADERS := src/merge.h src/datasets.h src/mpi_helpers.h
 WARNINGS := -Wall -Wextra -Wpedantic -Wshadow -Wconversion
 
-.PHONY: all debug smoke run test doctor check-compiler check-runner clean help
+.PHONY: all debug smoke run test doctor check-compiler check-runner clean help report
 
 all: $(SMOKE) $(MERGE)
 
@@ -74,6 +75,14 @@ run: $(MERGE) check-runner
 test: $(MERGE_TEST) check-runner
 	$(MPIEXEC) $(MPIEXEC_FLAGS) -np 8 ./$(MERGE_TEST)
 
+report:
+	@command -v "$(TECTONIC)" >/dev/null 2>&1 || { \
+		printf '%s\n' 'Tectonic not found. See docs/latex.md or set TECTONIC.' >&2; exit 1; }
+	mkdir -p build/report
+	cd docs && TECTONIC_CACHE_DIR="$(CURDIR)/.tools/tex-cache" "$(TECTONIC)" \
+		--synctex --keep-logs --keep-intermediates \
+		--outdir "$(CURDIR)/build/report" report.tex
+
 clean:
 	$(RM) -r build
 
@@ -86,6 +95,7 @@ help:
 	  'make test                    Run 72 distributed correctness cases.' \
 	  'make test MODE=debug         Test the debug build.' \
 	  'make test MODE=sanitize      Test with AddressSanitizer and UBSan.' \
+	  'make report                  Build the LaTeX report in build/report/.' \
 	  'make smoke                   Run the environment check with 8 processes.' \
 	  'make smoke MODE=debug        Run the debug build.' \
 	  'make smoke MPIEXEC_FLAGS=--oversubscribe   Allow 8 ranks on a small local machine.' \

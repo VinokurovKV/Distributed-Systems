@@ -15,3 +15,6 @@
 
 Условия задания и ограничения записаны в [docs/assignment.md](docs/assignment.md).
 Алгоритм, протокол и оценки — в [docs/algorithm.md](docs/algorithm.md).
+Отчёт — [PDF](build/report/report.pdf), [исходник LaTeX](docs/report.tex).
+Сборка — `make report`.
+Работа с LaTeX в VS Code описана в [docs/latex.md](docs/latex.md).

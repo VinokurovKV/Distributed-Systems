@@ -1,7 +1,11 @@
 /ParallelDataProcessing/
 
 # Local build output
-/build/
+/build/*
+!/build/report/
+/build/report/*
+!/build/report/report.pdf
+/.tools/
 *.o
 *.d
 *.dSYM/
@@ -14,5 +18,8 @@
 # Local editor and OS files
 .DS_Store
 .idea/
-.vscode/
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+!/.vscode/tasks.json
 *~
