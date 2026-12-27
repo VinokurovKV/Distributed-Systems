@@ -11,7 +11,7 @@
     {
       "name": "make-report",
       "command": "make",
-      "args": ["-C", "%WORKSPACE_FOLDER%", "report"]
+      "args": ["-C", "%WORKSPACE_FOLDER%", "report", "REPORT=%DOCFILE%"]
     }
   ],
   "latex-workshop.view.pdf.viewer": "tab"

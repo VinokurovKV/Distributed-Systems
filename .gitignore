@@ -5,6 +5,7 @@
 !/build/report/
 /build/report/*
 !/build/report/report.pdf
+!/build/report/report-task2.pdf
 /.tools/
 *.o
 *.d

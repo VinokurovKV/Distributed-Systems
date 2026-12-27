@@ -25,3 +25,9 @@ LaTeX Workshop уже установлен и настроен:
 или указать `make report TECTONIC=tectonic`, если он установлен в PATH.
 Официальные сборки: <https://github.com/tectonic-typesetting/tectonic/releases>.
 В текущей папке компилятор уже подготовлен.
+
+Отчёт второй части — [report-task2.tex](report-task2.tex).
+Сборка из терминала: `make report-task2`.
+Результат — `build/report/report-task2.pdf` и тоже отслеживается Git.
+В VS Code достаточно открыть нужный `.tex`: команда сборки использует
+имя открытого отчёта, а сочетания клавиш остаются теми же.
